@@ -1,0 +1,1 @@
+﻿<%@ WebHandler Language="C#" CodeBehind="Comprobante.ashx.cs" Class="Safeart.Comprobante" %>

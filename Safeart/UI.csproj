@@ -1,0 +1,632 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0203C0C6-6F4E-457A-BBC6-3FDDA1C4D727}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Safeart</RootNamespace>
+    <AssemblyName>Safeart</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44377</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.DataVisualization" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AccessDenied.aspx" />
+    <Content Include="App_Data\CertificadoPlataforma.xml" />
+    <Content Include="Comprobante.ashx" />
+    <None Include="Connected Services\ReporteArtistClient\ReporteArtistService.wsdl" />
+    <Content Include="Connected Services\ReporteArtistClient\Safeart.ReporteArtistClient.ObtenerServiciosMasPedidosResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ReporteArtistClient\Safeart.ReporteArtistClient.ServicioPedidosBE.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ServiceReference1\ReporteAdminService.disco" />
+    <None Include="Connected Services\ServiceReference1\configuration91.svcinfo" />
+    <None Include="Connected Services\ServiceReference1\configuration.svcinfo" />
+    <None Include="Connected Services\ServiceReference1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\ReporteArtistClient\ReporteArtistService.disco" />
+    <None Include="Connected Services\ReporteArtistClient\configuration91.svcinfo" />
+    <None Include="Connected Services\ReporteArtistClient\configuration.svcinfo" />
+    <None Include="Connected Services\ReporteArtistClient\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Content\publicas.css" />
+    <Content Include="Controls\CtrlComision.ascx" />
+    <Content Include="Controls\CtrlIdioma.ascx" />
+    <Content Include="Controls\CtrlLogout.ascx" />
+    <Content Include="Controls\CtrlExportarXml.ascx" />
+    <Content Include="Controls\CtrlConfirmar.ascx" />
+    <Content Include="FormUsuario.aspx" />
+    <Content Include="ListadoDisputas.aspx" />
+    <Content Include="ListadoPlanes.aspx" />
+    <Content Include="ListadoUsuarios.aspx" />
+    <Content Include="AuditoriaEventos.aspx" />
+    <Content Include="BuscarArtistas.aspx" />
+    <Content Include="BuscarServicios.aspx" />
+    <Content Include="CambiarClave.aspx" />
+    <None Include="Connected Services\PasarelaClient\PasarelaService.disco" />
+    <None Include="Connected Services\PasarelaClient\configuration91.svcinfo" />
+    <None Include="Connected Services\PasarelaClient\configuration.svcinfo" />
+    <None Include="Connected Services\PasarelaClient\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Content\styles.css" />
+    <Content Include="FormPerfil.aspx" />
+    <Content Include="FormServicio.aspx" />
+    <Content Include="FormObra.aspx" />
+    <Content Include="FormPlan.aspx" />
+    <Content Include="DetallePedido.aspx" />
+    <Content Include="GestionFinanciera.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Index.aspx" />
+    <Content Include="ListadoPerfiles.aspx" />
+    <Content Include="ListadoServicios.aspx" />
+    <Content Include="ListadoObras.aspx" />
+    <Content Include="ListadoPlanes5.aspx" />
+    <Content Include="Login.aspx" />
+    <Content Include="Logout.aspx" />
+    <Content Include="Mantenimiento.aspx" />
+    <Content Include="MisFinanzas.aspx" />
+    <Content Include="MisPedidos.aspx" />
+    <Content Include="ModeracionObras.aspx" />
+    <Content Include="NotFound.aspx" />
+    <Content Include="NuevaPassword.aspx" />
+    <Content Include="PagarPedido.aspx" />
+    <Content Include="PagarSuscripcion.aspx" />
+    <Content Include="PasarelaService.asmx" />
+    <Content Include="Perfil.aspx" />
+    <Content Include="PerfilArtista.aspx" />
+    <Content Include="Privacidad.aspx" />
+    <Content Include="Registro.aspx" />
+    <Content Include="Reparacion.aspx" />
+    <Content Include="ReporteAdminService.asmx" />
+    <Content Include="ReporteArtistService.asmx" />
+    <Content Include="Reportes.aspx" />
+    <Content Include="ResolverDisputa.aspx" />
+    <Content Include="Respaldos.aspx" />
+    <Content Include="RestablecerPassword.aspx" />
+    <Content Include="SobreNosotros.aspx" />
+    <Content Include="SolicitarPedido.aspx" />
+    <Content Include="Terminos.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessDenied.aspx.cs">
+      <DependentUpon>AccessDenied.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessDenied.aspx.designer.cs">
+      <DependentUpon>AccessDenied.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CertificadoPlataforma.cs" />
+    <Compile Include="CheckoutFacade.cs" />
+    <Compile Include="Comprobante.ashx.cs">
+      <DependentUpon>Comprobante.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\ReporteArtistClient\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\ServiceReference1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CtrlComision.ascx.cs">
+      <DependentUpon>CtrlComision.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\CtrlComision.ascx.designer.cs">
+      <DependentUpon>CtrlComision.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CtrlIdioma.ascx.cs">
+      <DependentUpon>CtrlIdioma.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CtrlIdioma.ascx.designer.cs">
+      <DependentUpon>CtrlIdioma.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CtrlLogout.ascx.cs">
+      <DependentUpon>CtrlLogout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\CtrlLogout.ascx.designer.cs">
+      <DependentUpon>CtrlLogout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CtrlExportarXml.ascx.cs">
+      <DependentUpon>CtrlExportarXml.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\CtrlExportarXml.ascx.designer.cs">
+      <DependentUpon>CtrlExportarXml.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CtrlConfirmar.ascx.cs">
+      <DependentUpon>CtrlConfirmar.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\CtrlConfirmar.ascx.designer.cs">
+      <DependentUpon>CtrlConfirmar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormUsuario.aspx.cs">
+      <DependentUpon>FormUsuario.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormUsuario.aspx.designer.cs">
+      <DependentUpon>FormUsuario.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Helper.cs" />
+    <Compile Include="ListadoDisputas.aspx.cs">
+      <DependentUpon>ListadoDisputas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoDisputas.aspx.designer.cs">
+      <DependentUpon>ListadoDisputas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ListadoPlanes.aspx.cs">
+      <DependentUpon>ListadoPlanes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoPlanes.aspx.designer.cs">
+      <DependentUpon>ListadoPlanes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ListadoUsuarios.aspx.cs">
+      <DependentUpon>ListadoUsuarios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoUsuarios.aspx.designer.cs">
+      <DependentUpon>ListadoUsuarios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AuditoriaEventos.aspx.cs">
+      <DependentUpon>AuditoriaEventos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AuditoriaEventos.aspx.designer.cs">
+      <DependentUpon>AuditoriaEventos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BuscarArtistas.aspx.cs">
+      <DependentUpon>BuscarArtistas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BuscarArtistas.aspx.designer.cs">
+      <DependentUpon>BuscarArtistas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BuscarServicios.aspx.cs">
+      <DependentUpon>BuscarServicios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BuscarServicios.aspx.designer.cs">
+      <DependentUpon>BuscarServicios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CambiarClave.aspx.cs">
+      <DependentUpon>CambiarClave.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CambiarClave.aspx.designer.cs">
+      <DependentUpon>CambiarClave.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\PasarelaClient\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="ControlHelper.cs" />
+    <Compile Include="FormPerfil.aspx.cs">
+      <DependentUpon>FormPerfil.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPerfil.aspx.designer.cs">
+      <DependentUpon>FormPerfil.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormServicio.aspx.cs">
+      <DependentUpon>FormServicio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormServicio.aspx.designer.cs">
+      <DependentUpon>FormServicio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormObra.aspx.cs">
+      <DependentUpon>FormObra.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormObra.aspx.designer.cs">
+      <DependentUpon>FormObra.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPlan.aspx.cs">
+      <DependentUpon>FormPlan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPlan.aspx.designer.cs">
+      <DependentUpon>FormPlan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DetallePedido.aspx.cs">
+      <DependentUpon>DetallePedido.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DetallePedido.aspx.designer.cs">
+      <DependentUpon>DetallePedido.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GestionFinanciera.aspx.cs">
+      <DependentUpon>GestionFinanciera.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GestionFinanciera.aspx.designer.cs">
+      <DependentUpon>GestionFinanciera.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Index.aspx.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Index.aspx.designer.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ListadoPerfiles.aspx.cs">
+      <DependentUpon>ListadoPerfiles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoPerfiles.aspx.designer.cs">
+      <DependentUpon>ListadoPerfiles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LanguageObserver.cs" />
+    <Compile Include="ListadoServicios.aspx.cs">
+      <DependentUpon>ListadoServicios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoServicios.aspx.designer.cs">
+      <DependentUpon>ListadoServicios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ListadoObras.aspx.cs">
+      <DependentUpon>ListadoObras.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoObras.aspx.designer.cs">
+      <DependentUpon>ListadoObras.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ListadoPlanes5.aspx.cs">
+      <DependentUpon>ListadoPlanes5.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ListadoPlanes5.aspx.designer.cs">
+      <DependentUpon>ListadoPlanes5.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Mantenimiento.aspx.cs">
+      <DependentUpon>Mantenimiento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Mantenimiento.aspx.designer.cs">
+      <DependentUpon>Mantenimiento.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MisFinanzas.aspx.cs">
+      <DependentUpon>MisFinanzas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MisFinanzas.aspx.designer.cs">
+      <DependentUpon>MisFinanzas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MisPedidos.aspx.cs">
+      <DependentUpon>MisPedidos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MisPedidos.aspx.designer.cs">
+      <DependentUpon>MisPedidos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ModeracionObras.aspx.cs">
+      <DependentUpon>ModeracionObras.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ModeracionObras.aspx.designer.cs">
+      <DependentUpon>ModeracionObras.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotFound.aspx.cs">
+      <DependentUpon>NotFound.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotFound.aspx.designer.cs">
+      <DependentUpon>NotFound.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NuevaPassword.aspx.cs">
+      <DependentUpon>NuevaPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NuevaPassword.aspx.designer.cs">
+      <DependentUpon>NuevaPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PagarPedido.aspx.cs">
+      <DependentUpon>PagarPedido.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PagarPedido.aspx.designer.cs">
+      <DependentUpon>PagarPedido.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PagarSuscripcion.aspx.cs">
+      <DependentUpon>PagarSuscripcion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PagarSuscripcion.aspx.designer.cs">
+      <DependentUpon>PagarSuscripcion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PasarelaService.asmx.cs">
+      <DependentUpon>PasarelaService.asmx</DependentUpon>
+    </Compile>
+    <Compile Include="Perfil.aspx.cs">
+      <DependentUpon>Perfil.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Perfil.aspx.designer.cs">
+      <DependentUpon>Perfil.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PerfilArtista.aspx.cs">
+      <DependentUpon>PerfilArtista.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PerfilArtista.aspx.designer.cs">
+      <DependentUpon>PerfilArtista.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Privacidad.aspx.cs">
+      <DependentUpon>Privacidad.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Privacidad.aspx.designer.cs">
+      <DependentUpon>Privacidad.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registro.aspx.cs">
+      <DependentUpon>Registro.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Registro.aspx.designer.cs">
+      <DependentUpon>Registro.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Reparacion.aspx.cs">
+      <DependentUpon>Reparacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Reparacion.aspx.designer.cs">
+      <DependentUpon>Reparacion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ReporteAdminService.asmx.cs">
+      <DependentUpon>ReporteAdminService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReporteArtistService.asmx.cs">
+      <DependentUpon>ReporteArtistService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reportes.aspx.cs">
+      <DependentUpon>Reportes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Reportes.aspx.designer.cs">
+      <DependentUpon>Reportes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ResolverDisputa.aspx.cs">
+      <DependentUpon>ResolverDisputa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ResolverDisputa.aspx.designer.cs">
+      <DependentUpon>ResolverDisputa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Respaldos.aspx.cs">
+      <DependentUpon>Respaldos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Respaldos.aspx.designer.cs">
+      <DependentUpon>Respaldos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RestablecerPassword.aspx.cs">
+      <DependentUpon>RestablecerPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RestablecerPassword.aspx.designer.cs">
+      <DependentUpon>RestablecerPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="SobreNosotros.aspx.cs">
+      <DependentUpon>SobreNosotros.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SobreNosotros.aspx.designer.cs">
+      <DependentUpon>SobreNosotros.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SolicitarPedido.aspx.cs">
+      <DependentUpon>SolicitarPedido.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SolicitarPedido.aspx.designer.cs">
+      <DependentUpon>SolicitarPedido.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Terminos.aspx.cs">
+      <DependentUpon>Terminos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Terminos.aspx.designer.cs">
+      <DependentUpon>Terminos.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Backups\BCK_130725_1852.bak" />
+    <Content Include="App_Data\Backups\BCK_290625_2009.bak" />
+    <Content Include="App_Data\Languages\en.json" />
+    <Content Include="App_Data\Languages\es.json" />
+    <None Include="Connected Services\PasarelaClient\PasarelaService.wsdl" />
+    <Content Include="Connected Services\PasarelaClient\Safeart.PasarelaClient.ProcesarPagoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\PasarelaClient\Safeart.PasarelaClient.RespuestaPago.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ServiceReference1\ReporteAdminService.wsdl" />
+    <Content Include="Connected Services\ServiceReference1\Safeart.ServiceReference1.ObtenerEvolucionComisionesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ServiceReference1\Safeart.ServiceReference1.ReporteComisionesBE.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="packages.config" />
+    <Content Include="Site1.Master" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BE\BE.csproj">
+      <Project>{1569659d-de2c-45b3-be78-efe00b555703}</Project>
+      <Name>BE</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BLL\BLL.csproj">
+      <Project>{f477fd21-f322-428e-af54-699ae7dc79aa}</Project>
+      <Name>BLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Services\Services.csproj">
+      <Project>{117608ca-b0f2-4140-800b-3188b1d7759a}</Project>
+      <Name>Services</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="TempImages\" />
+    <Folder Include="Uploads\Intercambios\" />
+    <Folder Include="Uploads\Portafolio\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\PasarelaClient\" />
+    <WCFMetadataStorage Include="Connected Services\ReporteArtistClient\" />
+    <WCFMetadataStorage Include="Connected Services\ServiceReference1\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>63842</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44377/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

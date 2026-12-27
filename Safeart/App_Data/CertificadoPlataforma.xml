@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CertificadoPlataforma>
+	<Emisor>SafeArt-CA</Emisor>
+	<Titular>SafeArt Plataforma</Titular>
+	<FechaDesde>2026-01-01</FechaDesde>
+	<FechaHasta>2026-12-30</FechaHasta>
+</CertificadoPlataforma>

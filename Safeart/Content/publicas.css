@@ -1,0 +1,220 @@
+﻿/* SAFEART - Páginas públicas. Archivo independiente: ~/Content/publicas.css */
+
+/* --- HERO --- */
+.sa-pub-hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border-bottom: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-card);
+}
+
+.sa-pub-hero-title {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+}
+
+.sa-pub-hero-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #C084FC;
+    margin: 0 0 12px;
+}
+
+.sa-pub-hero-text {
+    max-width: 720px;
+    margin: 0 auto 10px;
+    color: #E2E8F0;
+}
+
+.sa-pub-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 24px 0 0;
+}
+
+/* --- BOTONES (tipo enlace) --- */
+.sa-pub-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.sa-pub-btn-primary {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    border: 2px solid var(--color-accent);
+}
+
+    .sa-pub-btn-primary:hover {
+        background-color: var(--color-accent-hover);
+        border-color: var(--color-accent-hover);
+    }
+
+.sa-pub-btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+    .sa-pub-btn-outline:hover {
+        background-color: var(--color-primary);
+        color: #FFFFFF;
+    }
+
+/* Outline sobre fondo oscuro (hero) */
+.sa-pub-hero .sa-pub-btn-outline {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+    .sa-pub-hero .sa-pub-btn-outline:hover {
+        background-color: #FFFFFF;
+        color: var(--color-primary);
+    }
+
+/* --- SECCIONES Y TARJETAS --- */
+.sa-pub-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.sa-pub-section-alt {
+    max-width: none;
+    margin-top: 20px;
+    background-color: var(--color-bg-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.sa-pub-section-title {
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 24px;
+}
+
+.sa-pub-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sa-pub-card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 22px;
+}
+
+    .sa-pub-card h2,
+    .sa-pub-card h3 {
+        margin-top: 0;
+        color: var(--color-primary);
+    }
+
+    .sa-pub-card p {
+        margin-bottom: 0;
+        color: var(--color-text-muted);
+    }
+
+.sa-pub-card-number {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* --- PÁGINAS DE TEXTO (Sobre Nosotros / Términos / Privacidad) --- */
+.sa-pub-page {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+    .sa-pub-page h1 {
+        margin-top: 0;
+        color: var(--color-primary);
+        font-size: 26px;
+        font-weight: 800;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--color-accent);
+    }
+
+    .sa-pub-page h2 {
+        color: var(--color-primary);
+        font-size: 18px;
+        margin: 26px 0 8px;
+    }
+
+    .sa-pub-page p,
+    .sa-pub-page li {
+        color: var(--color-text-main);
+        line-height: 1.65;
+    }
+
+    .sa-pub-page em {
+        color: var(--color-text-muted);
+    }
+
+    .sa-pub-page a:not(.sa-pub-btn) {
+        color: var(--color-accent);
+    }
+
+.sa-pub-block {
+    margin: 24px 0;
+}
+
+/* Las tarjetas dentro de una página de texto */
+.sa-pub-page .sa-pub-cards {
+    margin: 24px 0;
+}
+
+/* --- FOOTER --- */
+.sa-pub-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+    .sa-pub-footer a {
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 600;
+        margin: 0 6px;
+    }
+
+        .sa-pub-footer a:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+        }

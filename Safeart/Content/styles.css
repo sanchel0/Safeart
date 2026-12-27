@@ -1,0 +1,597 @@
+﻿/* ==========================================================================
+   SAFEART - SISTEMA DE DISEÑO / HOJA DE ESTILOS BASE
+   ========================================================================== */
+
+/* --- VARIABLES GLOBALES (PALETA Y MARCA) --- */
+:root {
+    /* Identidad de Marca */
+    --color-primary: #18224B; /* Azul Marino Profundo ("SAFE" - Seguridad/Estructura) */
+    --color-primary-dark: #101633; /* Azul Marino Oscuro */
+    --color-accent: #8120AD; /* Violeta Eléctrico ("art" - Creatividad/Acción) */
+    --color-accent-hover: #69178E; /* Violeta para Hover/Focus */
+    --color-accent-light: #F4E8F9; /* Fondo suave de selección/enfoque */
+    /* Neutros de Interfaz */
+    --color-bg-app: #F8F9FA; /* Fondo base de la aplicación */
+    --color-bg-surface: #FFFFFF; /* Fondo de contenedores, tarjetas y modales */
+    --color-border: #E2E8F0; /* Bordes de tablas, cards e inputs */
+    --color-border-dark: #CBD5E1; /* Bordes en estado de reposo activo */
+    /* Tipografía y Textos */
+    --color-text-main: #18224B; /* Texto principal (Azul marino oscuro) */
+    --color-text-muted: #64748B; /* Texto secundario (descripciones, subtítulos) */
+    --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Estados del Sistema */
+    --color-danger-bg: #FEF2F2;
+    --color-danger-border: #FCA5A5;
+    --color-danger-text: #DC2626;
+    --color-success-bg: #F0FDF4;
+    --color-success-border: #86EFAC;
+    --color-success-text: #16A34A;
+    /* Sombras y Bordes */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-card: 0px 4px 15px rgba(24, 34, 75, 0.08);
+}
+
+/* --- ESTILOS GENERALES Y RESET --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg-app);
+    font-family: var(--font-main);
+    color: var(--color-text-main);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* --- ESTRUCTURA Y CONTENEDORES --- */
+
+/* ==========================================================================
+   COMPONENTES HEADER Y NAVEGACIÓN (SITE.MASTER)
+   ========================================================================== */
+
+.sa-header {
+    background-color: var(--color-primary); /* Azul Marino Profundo */
+    border-bottom: 3px solid var(--color-accent); /* Línea divisoria Violeta */
+    padding: 0 20px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.sa-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+/* Marca SAFEart en el Header */
+.sa-brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    user-select: none;
+}
+
+.sa-brand-safe {
+    color: #FFFFFF;
+}
+
+.sa-brand-art {
+    color: #C084FC; /* Violeta claro pastel para destacar sobre fondo oscuro */
+}
+
+/* Navegación y Enlaces */
+.sa-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sa-nav-link {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .sa-nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #FFFFFF;
+    }
+
+/* Estilo destacado para el CONTROL A ("Iniciar Sesión") */
+.sa-nav-link-accent {
+    background-color: var(--color-accent);
+    color: #FFFFFF !important;
+}
+
+    .sa-nav-link-accent:hover {
+        background-color: var(--color-accent-hover);
+    }
+
+/* Envoltorio para el cuerpo de la aplicación */
+.sa-main-content {
+    padding: 20px 10px;
+}
+
+/* Centrado para pantallas tipo formulario/login/registro */
+.sa-layout-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+/* Tarjeta/Contenedor base para cualquier sección o formulario */
+.sa-card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 30px;
+    width: 100%;
+    max-width: 400px; /* Tamaño por defecto adaptativo */
+}
+
+/* Extensión para tarjetas de contenido ancho (ej: grillas, tablas) */
+.sa-card-large {
+    max-width: 1000px;
+}
+
+/* Encabezado estándar para secciones o tarjetas */
+.sa-title {
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- FORMULARIOS Y CONTROLES --- */
+
+.sa-form-group {
+    margin-bottom: 18px;
+}
+
+.sa-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* Inputs de texto y Selects */
+.sa-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--color-text-main);
+    background-color: var(--color-bg-surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sa-input:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+/* --- BOTONES --- */
+
+/* Botón Principal (Destacado / Acción / Violeta "art") */
+.sa-btn-primary {
+    width: 100%;
+    padding: 11px 16px;
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .sa-btn-primary:hover {
+        background-color: var(--color-accent-hover);
+    }
+
+/* Botón Secundario (Estructura / Azul "SAFE") */
+.sa-btn-secondary {
+    width: 100%;
+    padding: 11px 16px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .sa-btn-secondary:hover {
+        background-color: var(--color-primary-dark);
+    }
+
+/* --- MENSAJES Y ALERTAS --- */
+
+.sa-alert-error {
+    background-color: var(--color-danger-bg);
+    border: 1px solid var(--color-danger-border);
+    color: var(--color-danger-text);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.sa-alert-success {
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+    color: var(--color-success-text);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+body .sa-user-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: auto;
+    padding: 0 10px;
+}
+
+body .sa-user-name {
+    color: #e0e0e0;
+}
+
+body .sa-user-role {
+    color: #b388ff; /* Tono violeta/acento acorde a la interfaz */
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   SAFEART - PÁGINAS PÚBLICAS (Index, Sobre Nosotros, Términos, Privacidad)
+   Agregar AL FINAL de ~/Content/styles.css. No modifica ninguna clase existente:
+   todo usa el prefijo .sa-pub-* y las variables :root ya definidas.
+   ========================================================================== */
+
+/* --- HERO --- */
+.sa-pub-hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border-bottom: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-card);
+}
+
+.sa-pub-hero-title {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+}
+
+.sa-pub-hero-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #C084FC;
+    margin: 0 0 12px;
+}
+
+.sa-pub-hero-text {
+    max-width: 720px;
+    margin: 0 auto 10px;
+    color: #E2E8F0;
+}
+
+.sa-pub-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 24px 0 0;
+}
+
+/* --- BOTONES (tipo enlace) --- */
+.sa-pub-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.sa-pub-btn-primary {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    border: 2px solid var(--color-accent);
+}
+
+    .sa-pub-btn-primary:hover {
+        background-color: var(--color-accent-hover);
+        border-color: var(--color-accent-hover);
+    }
+
+.sa-pub-btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+    .sa-pub-btn-outline:hover {
+        background-color: var(--color-primary);
+        color: #FFFFFF;
+    }
+
+/* Outline sobre fondo oscuro (hero) */
+.sa-pub-hero .sa-pub-btn-outline {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+    .sa-pub-hero .sa-pub-btn-outline:hover {
+        background-color: #FFFFFF;
+        color: var(--color-primary);
+    }
+
+/* --- SECCIONES Y TARJETAS --- */
+.sa-pub-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.sa-pub-section-alt {
+    max-width: none;
+    margin-top: 20px;
+    background-color: var(--color-bg-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.sa-pub-section-title {
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 24px;
+}
+
+.sa-pub-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sa-pub-card {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 22px;
+}
+
+    .sa-pub-card h2,
+    .sa-pub-card h3 {
+        margin-top: 0;
+        color: var(--color-primary);
+    }
+
+    .sa-pub-card p {
+        margin-bottom: 0;
+        color: var(--color-text-muted);
+    }
+
+.sa-pub-card-number {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* --- PÁGINAS DE TEXTO (Sobre Nosotros / Términos / Privacidad) --- */
+.sa-pub-page {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+    .sa-pub-page h1 {
+        margin-top: 0;
+        color: var(--color-primary);
+        font-size: 26px;
+        font-weight: 800;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--color-accent);
+    }
+
+    .sa-pub-page h2 {
+        color: var(--color-primary);
+        font-size: 18px;
+        margin: 26px 0 8px;
+    }
+
+    .sa-pub-page p,
+    .sa-pub-page li {
+        color: var(--color-text-main);
+        line-height: 1.65;
+    }
+
+    .sa-pub-page em {
+        color: var(--color-text-muted);
+    }
+
+    .sa-pub-page a:not(.sa-pub-btn) {
+        color: var(--color-accent);
+    }
+
+.sa-pub-block {
+    margin: 24px 0;
+}
+
+/* Las tarjetas dentro de una página de texto */
+.sa-pub-page .sa-pub-cards {
+    margin: 24px 0;
+}
+
+/* --- FOOTER --- */
+.sa-pub-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+    .sa-pub-footer a {
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 600;
+        margin: 0 6px;
+    }
+
+        .sa-pub-footer a:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+        }
+
+/* --- FOOTER GLOBAL (Site1.master) --- */
+.sa-footer-global {
+    background-color: var(--color-primary-dark);
+    border-top: 3px solid var(--color-accent);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.sa-footer-global-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-bottom: 10px;
+}
+
+    .sa-footer-global-links a {
+        color: #E2E8F0;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+        .sa-footer-global-links a:hover {
+            color: #C084FC;
+            text-decoration: underline;
+        }
+
+.sa-footer-global-copy {
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+/* Fuerza al botón de logout a verse idéntico a los links del menú .sa-nav-link */
+.sa-nav .sa-logout-trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-main);
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+    .sa-nav .sa-logout-trigger:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #FFFFFF;
+    }
+
+/* Botón Peligro (Desactivar / Eliminar) */
+.sa-btn-danger {
+    width: 100%;
+    padding: 11px 16px;
+    background-color: var(--color-danger-text);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .sa-btn-danger:hover {
+        background-color: #B91C1C;
+    }
+
+/* Botón Éxito (Activar / Reactivar) */
+.sa-btn-success {
+    width: 100%;
+    padding: 11px 16px;
+    background-color: var(--color-success-text);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .sa-btn-success:hover {
+        background-color: #15803D;
+    }

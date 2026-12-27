@@ -1,0 +1,94 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="UI.Site1" %>
+<%@ Register Src="~/Controls/CtrlLogout.ascx" TagPrefix="sa" TagName="CtrlLogout" %>
+<%@ Register Src="~/Controls/CtrlIdioma.ascx" TagPrefix="sa" TagName="CtrlIdioma" %>
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Safeart</title>
+    <link href="~/Content/styles.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        
+        <!-- Header con fondo Azul Marino Profundo ("SAFE") -->
+        <header class="sa-header">
+            <div class="sa-header-container">
+                
+                <!-- Identidad de la marca -->
+                <div class="sa-brand">
+                    <span class="sa-brand-safe">SAFE</span><span class="sa-brand-art">art</span>
+                </div>
+
+                <!-- Barra de navegación con los accesos -->
+                <nav id="navPrincipal" runat="server" class="sa-nav">
+                    <!-- Accesos Generales / Públicos y Clientes -->
+                    <a id="aMenu" href="Index.aspx" runat="server" class="sa-nav-link">Menú</a>
+                    <a id="aServicios" href="BuscarServicios.aspx" runat="server" class="sa-nav-link">Catálogo</a>
+                    <a id="aArtistas" href="BuscarArtistas.aspx" runat="server" class="sa-nav-link">Artistas</a>
+                    <a id="aMisPedidos" href="MisPedidos.aspx" runat="server" class="sa-nav-link">Mis Pedidos</a>
+                    <a id="aFinanzas" href="MisFinanzas.aspx" runat="server" class="sa-nav-link">Mis Finanzas</a>
+
+                    <!-- Zona de Gestión / Administración (Idealmente filtrado por Patentes en el CodeBehind del Master) -->
+                    <a id="aListadoUsuarios" href="ListadoUsuarios.aspx" runat="server" class="sa-nav-link">Usuarios</a>
+                    <a id="aListadoPerfiles" href="ListadoPerfiles.aspx" runat="server" class="sa-nav-link">Perfiles</a>
+                    <a id="aListadoServicios" href="ListadoServicios.aspx" runat="server" class="sa-nav-link">Adm. Servicios</a>
+                    <a id="aListadoObras" href="ListadoObras.aspx" runat="server" class="sa-nav-link">Adm. Obras</a>
+                    <a id="aModeracionObras" href="ModeracionObras.aspx" runat="server" class="sa-nav-link">Moderación</a>
+                    <a id="aGestionFinanciera" href="GestionFinanciera.aspx" runat="server" class="sa-nav-link">Gestion Financiera</a>
+                    <a id="aListadoDisputas" href="ListadoDisputas.aspx" runat="server" class="sa-nav-link">Gestión de Disputas</a>
+                    <a id="aRespaldos" href="Respaldos.aspx" runat="server" class="sa-nav-link">Respaldos</a>
+                    <a id="aAuditoriaEventos" href="AuditoriaEventos.aspx" runat="server" class="sa-nav-link">Auditoría</a>
+
+                    <a id="aReparacion" href="Reparacion.aspx" runat="server" class="sa-nav-link" visible="false">Reparación</a>
+
+                    <!-- Autenticación -->
+                    <a id="aPerfil" href="Perfil.aspx" runat="server" class="sa-nav-link">Mi Perfil</a>
+                    <a id="aRegistro" href="Registro.aspx" runat="server" class="sa-nav-link">Registrarse</a>
+                    <a id="aLogin" href="Login.aspx" runat="server" class="sa-nav-link">Iniciar Sesión</a>
+                    <!-- Cierre de sesión con modal de confirmación -->
+                    <sa:CtrlLogout ID="ctrlLogout" runat="server" />
+
+                    <!-- Selector de idioma -->
+                    <sa:CtrlIdioma ID="ctrlIdioma" runat="server" OnIdiomaCambiado="ctrlIdioma_IdiomaCambiado" />
+                    <%--<a id="aLogout" href="Logout.aspx" runat="server" class="sa-nav-link">Cerrar Sesión</a>
+                    
+                    <asp:Button ID="btnCambiarIdioma" runat="server" Text="Cambiar a Inglés" CssClass="sa-btn-secondary"
+                        OnClick="btnCambiarIdioma_Click" CausesValidation="false"/>--%>
+                </nav>
+
+                <!-- Sección de Información del Usuario Logueado -->
+                <div id="pnlUserInfo" runat="server" class="sa-user-badge" visible="false">
+                    <span class="sa-user-name">
+                        <asp:Literal ID="litUsername" runat="server" />
+                    </span>
+                    <span class="sa-user-role">
+                        (<asp:Literal ID="litRol" runat="server" />)
+                    </span>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Contenido principal de las páginas .aspx -->
+        <main class="sa-main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Footer global -->
+        <footer class="sa-footer-global">
+            <div class="sa-footer-global-links">
+                <a runat="server" href="SobreNosotros.aspx">Sobre Nosotros</a>
+                <a runat="server" href="Terminos.aspx">Términos y Condiciones</a>
+                <a runat="server" href="Privacidad.aspx">Política de Privacidad</a>
+            </div>
+            <div class="sa-footer-global-copy">
+                &copy; 2026 <span class="sa-brand-safe">SAFE</span><span class="sa-brand-art">art</span>
+            </div>
+        </footer>
+
+    </form>
+</body>
+</html>

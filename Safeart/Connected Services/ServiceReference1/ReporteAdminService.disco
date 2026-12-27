@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<discovery xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.xmlsoap.org/disco/">
+  <contractRef ref="https://localhost:44377/ReporteAdminService.asmx?wsdl" docRef="https://localhost:44377/ReporteAdminService.asmx" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
+  <soap address="https://localhost:44377/ReporteAdminService.asmx" xmlns:q1="http://safeart.tp/reportes/" binding="q1:ReporteAdminServiceSoap" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+  <soap address="https://localhost:44377/ReporteAdminService.asmx" xmlns:q2="http://safeart.tp/reportes/" binding="q2:ReporteAdminServiceSoap12" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+</discovery>
