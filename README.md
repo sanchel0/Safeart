@@ -69,6 +69,13 @@ SafeArt/
 
 ---
 
+## Documentación adicional
+
+* **Manual de instalación:** [Ver en Google Drive](https://drive.google.com/file/d/1V_R4bbyw9I_fsWR6wQtUaN0ivcMk62qp/view?usp=drive_link) — guía detallada paso a paso.
+* **Manual de usuario:** [Ver en Google Drive](https://drive.google.com/file/d/1aftNU47Ah4ivr9IVH8q44d2c_SZs10OC/view?usp=drive_link) — recorridos por cada pantalla.
+
+---
+
 ## Autor
 
 **Santiago Bravo** — [GitHub (@sanchel0)](https://github.com/sanchel0)
